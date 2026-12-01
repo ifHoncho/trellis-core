@@ -8,24 +8,20 @@ import (
 	"testing"
 )
 
-// TestReferenceListsCommands: every command in the usage text is in
-// docs/reference.md, "Command line (meshctl)", so the two cannot drift.
+// TestReferenceListsCommands: every command in the usage text is in the
+// manual's chapter "Command line (meshctl)", so the docs cannot drift
+// from the code.
 func TestReferenceListsCommands(t *testing.T) {
 	var usage bytes.Buffer
 	Main("test", nil, &bytes.Buffer{}, &usage)
-	ref, err := os.ReadFile("../../docs/reference.md")
+	sections := map[string]string{}
+
+	chapter, err := os.ReadFile("../../docs/manual/meshctl.md")
 	if err != nil {
 		t.Fatal(err)
 	}
-	doc := string(ref)
-	start := strings.Index(doc, "\n## Command line (meshctl)\n")
-	if start < 0 {
-		t.Fatal(`docs/reference.md: no section "Command line (meshctl)"`)
-	}
-	section := doc[start+1:]
-	if end := strings.Index(section[1:], "\n## "); end >= 0 {
-		section = section[:end+1]
-	}
+	sections["docs/manual/meshctl.md"] = string(chapter)
+
 	word := regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
 	n := 0
 	for _, line := range strings.Split(usage.String(), "\n") {
@@ -42,8 +38,10 @@ func TestReferenceListsCommands(t *testing.T) {
 			cmd = append(cmd, f)
 		}
 		n++
-		if !strings.Contains(section, "`meshctl "+strings.Join(cmd, " ")) {
-			t.Errorf("docs/reference.md, Command line (meshctl): no row for `meshctl %s`", strings.Join(cmd, " "))
+		for name, text := range sections {
+			if !strings.Contains(text, "`meshctl "+strings.Join(cmd, " ")) {
+				t.Errorf("%s: no row for `meshctl %s`", name, strings.Join(cmd, " "))
+			}
 		}
 	}
 	if n < 20 {

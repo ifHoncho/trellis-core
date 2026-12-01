@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.PageTitle}}{{if .Chapter}} · {{.Site.Title}}{{end}}</title>
+<meta name="description" content="{{plain .Description}}">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span>Trellis</span><span class="brand-sub">Manual</span></a>
+  <a class="out" href="{{.Site.Repo}}">Source on GitHub</a>
+</header>
+<div class="frame">
+<nav class="toc" aria-label="Chapters">
+  <details open>
+  <summary>Chapters</summary>
+  {{range .Site.Groups}}
+  <p class="group">{{.Title}}</p>
+  <ol>
+    {{range .Chapters}}
+    <li value="{{.Number}}"{{if and $.Chapter (eq .ID $.Chapter.ID)}} class="here"{{end}}>
+      {{if .Written}}<a href="{{.ID}}.html"><span class="n">{{printf "%02d" .Number}}</span>{{.Title}}</a>
+      {{else}}<span class="planned" title="Not written yet"><span class="n">{{printf "%02d" .Number}}</span>{{.Title}}</span>{{end}}
+    </li>
+    {{end}}
+  </ol>
+  {{end}}
+  </details>
+</nav>
+<main id="main">
+{{if .Contents}}
+  <h1>{{.Site.Title}}</h1>
+  <p class="lede">This manual describes how to install, set up, operate and maintain a Trellis mesh.</p>
+  {{range .Site.Groups}}
+  <h2>{{.Title}}</h2>
+  <dl class="contents">
+    {{range .Chapters}}
+    <dt>{{if .Written}}<a href="{{.ID}}.html">{{.Title}}</a>{{else}}<span class="planned">{{.Title}}</span> <span class="tag">Not written yet</span>{{end}}</dt>
+    <dd>{{inline .Description}}</dd>
+    {{end}}
+  </dl>
+  {{end}}
+{{else}}
+  <p class="chapter-no">Chapter {{.Chapter.Number}}</p>
+  <h1>{{.Chapter.Title}}</h1>
+  {{.Chapter.Body}}
+  <footer class="pager">
+    {{if .Prev}}<a class="prev" href="{{.Prev.ID}}.html"><span>Previous</span>{{.Prev.Title}}</a>{{else}}<span></span>{{end}}
+    {{if .Next}}<a class="next" href="{{.Next.ID}}.html"><span>Next</span>{{.Next.Title}}</a>{{end}}
+  </footer>
+  <p class="source"><a href="{{.Source}}">View the Markdown source of this chapter</a></p>
+{{end}}
+</main>
+</div>
+</body>
+</html>

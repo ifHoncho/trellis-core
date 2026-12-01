@@ -7,8 +7,12 @@ headers (`/usr/include/linux/nl80211.h`, `batman_adv.h`) plus Python 3.
 make            # bin/trellis, with bin/meshd and bin/meshctl symlinks
 make cross      # dist/trellis-linux-{arm64,armv7,amd64}
 make deb        # dist/deb/: trellis_VERSION_{arm64,armhf,amd64}.deb (voice in arm64 and amd64), trellis-batman-adv-dkms
-make check      # gofmt, go vet, the static-binary check, unit tests
+make check      # gofmt, go vet, the static-binary check, unit tests, the manual's links
+make docs       # dist/docs/: the manual (docs/manual), as a static site
 ```
+
+The `docs` workflow builds the manual on each push to `main` that changes
+it, and publishes the site on GitHub Pages.
 
 Binaries are static (`CGO_ENABLED=0`), stripped, about 12 MB. The version
 string comes from `git describe`; override with `make VERSION=x.y.z`. A
@@ -156,7 +160,7 @@ upgrade` then installs releases without `meshctl upgrade`'s health check
 and rollback.
 
 A node takes a release with `sudo meshctl upgrade FILE.deb`
-([reference](../reference.md#upgrading-a-device-by-itself)). To try one that no built-in key signed,
+([Upgrading one node](../manual/upgrades.md#upgrading-one-node)). To try one that no built-in key signed,
 put the public line in `/etc/trellis/release-keys/NAME.pub` on the node, or
 pass `--allow-untrusted`.
 
@@ -169,7 +173,7 @@ cp deploy.hosts.example deploy.hosts     # one user@host per line (git ignores i
 go run ./tools/mkdeb keygen --out ~/keys/trellis-dev.key --comment dev > dev_key.pub
 export TRELLIS_DEV_KEY=~/keys/trellis-dev.key   # keep it set (shell profile)
 scripts/deploy.sh --setup                # once per node: your SSH key
-scripts/deploy.sh --setup --sudo-nopasswd  # and sudo without a password (see reference.md first)
+scripts/deploy.sh --setup --sudo-nopasswd  # and sudo without a password (see "Passwords and sudo" in the manual first)
 make deploy                              # check, build, upgrade every node (health-checked)
 make deploy FAST=1                       # the same with apt, no health check: quicker
 make deploy DRY_RUN=1                    # build and show what it would do; nothing changes
@@ -193,7 +197,7 @@ depends on them, so `apt` installs whatever is missing. `meshctl ap` prints the 
 architecture, builds the `trellis` package for those (and the batman-adv
 package), signed with the development key, and hands them to
 `trellis-deploy`, as a user would deploy a release
-([reference](../reference.md#trellis-deploy)), with:
+([trellis-deploy](../manual/trellis-deploy.md)), with:
 
 - `--trust dev_key.pub --node-key dev_key.pub`: the tool accepts the
   development key, and every node is made to trust it
@@ -302,7 +306,7 @@ can check a change as well as picture it.
 2. Add `user@address` to `deploy.hosts`, then `scripts/deploy.sh --setup user@address`
    (asks for the node's SSH password once; add `--sudo-nopasswd` to stop
    deploys asking for its sudo password, after reading
-   [reference.md](../reference.md#passwords-and-sudo)).
+   [Passwords and sudo](../manual/install-deploy.md#passwords-and-sudo)).
 3. Once per development machine, fetch the mesh profile from a running node:
    `ssh user@192.0.2.11 sudo meshctl profile show > mesh-profile.yaml`
    (git ignores this file; it holds the mesh secret).

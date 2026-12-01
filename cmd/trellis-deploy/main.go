@@ -1,6 +1,6 @@
 // trellis-deploy installs or upgrades Trellis on many nodes at once, from
-// an operator's computer, over SSH. See docs/guide.md, "Install on many
-// nodes at once".
+// an operator's computer, over SSH. See docs/manual/install-deploy.md and
+// docs/manual/trellis-deploy.md.
 package main
 
 import (
@@ -45,7 +45,8 @@ NODES-FILE has one device per line, user@address, optionally followed by
 callsign=NAME, id=N (1-254), port=N (SSH) and mesh=ADDRESS (the node's mesh
 address, to reach it through another listed node). The release is checked
 before anything is done, the plan is shown, and the run asks once. See
-docs/guide.md, and docs/reference.md for the details.
+docs/manual/install-deploy.md, and docs/manual/trellis-deploy.md for the
+details.
 
 Options:
 `
@@ -79,7 +80,7 @@ func run() int {
 	logs := fs.String("logs", "", "where each node's log goes (default: trellis-deploy-logs/<time>)")
 	repo := fs.String("repo", deploy.DefaultRepo, "the GitHub repository releases come from")
 	setup := fs.Bool("setup", false, "only ready the devices for later runs: your SSH key on each one it does not log in to yet (ssh-copy-id asks for that device's password)")
-	sudoNoPass := fs.Bool("sudo-nopasswd", false, "with --setup: also let the login user use sudo without a password, so runs stop asking. Whoever logs in as that user with your key is then root on the device: see docs/reference.md before using it")
+	sudoNoPass := fs.Bool("sudo-nopasswd", false, "with --setup: also let the login user use sudo without a password, so runs stop asking. Whoever logs in as that user with your key is then root on the device: see docs/manual/install-deploy.md (Passwords and sudo) before using it")
 	sshKey := fs.String("ssh-key", "", "with --setup: the public key to install (default: ssh-copy-id's choice; where there is none, as on Windows, id_ed25519.pub, id_ecdsa.pub or id_rsa.pub). With --card: a file of public keys for the operator account trellis")
 	cardDir := fs.String("card", "", "write the setup files onto a card flashed with a Trellis image, whose boot partition is mounted at DIR, and stop")
 	cardCallsign := fs.String("callsign", "", "with --card: the node's callsign")

@@ -17,7 +17,7 @@ Issues are welcome:
 - **Bugs:** include `meshctl doctor` output, your hardware (board, radios,
   kernel version) and the steps to reproduce.
 - **Hardware reports:** results from adapters or boards not yet listed in
-  [docs/hardware.md](docs/hardware.md) are especially useful.
+  [docs/manual/hardware.md](docs/manual/hardware.md) are especially useful.
 - **Ideas and design questions:** open an issue describing the problem
   you're trying to solve.
 

@@ -1,54 +1,60 @@
 /* Trellis web UI.
  *
  * A field instrument, not a web page: one accent colour, hairlines, numbers
- * set in a monospace face so columns stay still while they change. Three
- * themes for three kinds of light: dusk (default), day (sunlight) and night
- * (red on black, to keep night vision), on the quick switch; editor themes
+ * set in a monospace face so columns stay still while they change. The look
+ * is Meridian's: warm ink and bone, coyote tan as the accent, Archivo Black
+ * for titles, Inter for text, JetBrains Mono for figures and labels. Three
+ * themes for three kinds of light: dusk (default; its colour scheme is
+ * Meridian Dark), day (sunlight: neutral paper, white panels, ink text,
+ * the accent darkened) and night (red on black, to keep night
+ * vision), on the quick switch; editor themes
  * can take the dark and light places on it. Status is never colour alone: every
  * state also has a shape or a word, because the night theme has one hue.
+ * Status colours stay apart from the brand's: green, amber, red and blue.
  */
 
 @font-face {
   font-family: "Trellis Mono";
-  src: url("fonts/SourceCodePro-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Trellis Mono";
-  src: url("fonts/SourceCodePro-Semibold.otf") format("opentype");
-  font-weight: 600;
+  src: url("fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Trellis Sans";
-  src: url("fonts/Cantarell-VF.otf") format("opentype");
-  font-weight: 100 800;
+  src: url("fonts/Inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Trellis Display";
+  src: url("fonts/ArchivoBlack.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 
 :root, [data-theme="dusk"] {
   --mono: "Trellis Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
   --sans: "Trellis Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Trellis Display", "Trellis Sans", system-ui, sans-serif;
 
-  --bg: #0a100e;
-  --bg-2: #0f1815;
-  --bg-3: #15211d;
-  --line: #20302a;
-  --line-2: #33483e;
-  --ink: #e6eee8;
-  --ink-2: #a7b7ad;
-  --ink-3: #6c8075;
-  --accent: #a4e66a;
-  --accent-2: #6fbf3f;
-  --on-accent: #0a100e;
-  --ok: #8adf7c;
-  --warn: #f3b94c;
-  --bad: #ff6d59;
-  --info: #7cc6d9;
-  --lattice: rgba(164, 230, 106, 0.035);
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-  --qr-bg: #f4f6f0;
+  --bg: #0c0b0a;
+  --bg-2: #141310;
+  --bg-3: #1c1a16;
+  --line: #26241f;
+  --line-2: #3a372f;
+  --ink: #e7e2d6;
+  --ink-2: #b4ae9f;
+  --ink-3: #8f8a7a;
+  --accent: #ccad7a;
+  --accent-2: #dec192;
+  --on-accent: #0c0b0a;
+  --ok: #93c47d;
+  --warn: #e9a93b;
+  --bad: #e8634d;
+  --info: #86b3c4;
+  --lattice: rgba(231, 226, 214, 0.03);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --qr-bg: #f3f0e8;
 
   --rail: 232px;
   --gap: 16px;
@@ -56,23 +62,23 @@
   color-scheme: dark;
 }
 [data-theme="day"] {
-  --bg: #efede3;
-  --bg-2: #faf9f3;
-  --bg-3: #e7e4d5;
-  --line: #d6d2bf;
-  --line-2: #b9b49c;
-  --ink: #141d18;
-  --ink-2: #46544b;
-  --ink-3: #77837a;
-  --accent: #23703c;
-  --accent-2: #1a5a2f;
-  --on-accent: #faf9f3;
-  --ok: #23703c;
-  --warn: #9a5f06;
-  --bad: #bd2f1c;
-  --info: #1c6a82;
-  --lattice: rgba(20, 29, 24, 0.045);
-  --shadow: 0 18px 50px rgba(40, 36, 20, 0.18);
+  --bg: #f4f4f1;
+  --bg-2: #ffffff;
+  --bg-3: #e9e9e4;
+  --line: #d9d9d2;
+  --line-2: #b9b9b0;
+  --ink: #0c0b0a;
+  --ink-2: #33322e;
+  --ink-3: #5f5e58;
+  --accent: #7a6036;
+  --accent-2: #5e4a2a;
+  --on-accent: #ffffff;
+  --ok: #2e6b2e;
+  --warn: #a14e00;
+  --bad: #a83224;
+  --info: #23607a;
+  --lattice: rgba(12, 11, 10, 0.03);
+  --shadow: 0 18px 50px rgba(20, 20, 18, 0.16);
   --qr-bg: #ffffff;
   color-scheme: light;
 }
@@ -460,7 +466,7 @@ svg { display: block; }
 }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 22px 20px; }
 .brand-mark { width: 34px; height: 34px; color: var(--accent); flex: none; }
-.brand-name { font: 600 13px/1 var(--mono); letter-spacing: 0.32em; }
+.brand-name { font: 400 15px/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
 .brand-sub { font: 400 11px/1.4 var(--mono); color: var(--ink-3); letter-spacing: 0.04em; margin-top: 5px; }
 
 .rail-node { margin: 0 14px 14px; padding: 12px 12px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
@@ -501,7 +507,7 @@ svg { display: block; }
 .main { padding: 26px 30px 60px; min-width: 0; }
 .page { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap); }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
-.page-head h1 { font: 600 24px/1.15 var(--mono); letter-spacing: -0.01em; }
+.page-head h1 { font: 400 24px/1.1 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
 .page-head .sub { color: var(--ink-2); margin-top: 6px; max-width: 70ch; }
 .page-head .tools { display: flex; gap: 8px; align-items: center; }
 
@@ -887,8 +893,8 @@ details > summary::-webkit-details-marker { display: none; }
 .gate-card.wide { width: min(640px, 100%); }
 .gate-brand { display: flex; align-items: center; gap: 14px; }
 .gate-brand .brand-mark { width: 46px; height: 46px; }
-.gate-brand .brand-name { font-size: 15px; }
-.gate h1 { font: 600 28px/1.15 var(--mono); letter-spacing: -0.02em; }
+.gate-brand .brand-name { font-size: 18px; }
+.gate h1 { font: 400 28px/1.1 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
 .gate .lede { color: var(--ink-2); margin-top: 8px; }
 .steps { display: flex; gap: 6px; }
 .steps i { flex: 1; height: 3px; background: var(--line-2); border-radius: 2px; }

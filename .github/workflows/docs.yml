@@ -1,0 +1,61 @@
+# The manual (docs/manual) as a site on GitHub Pages.
+# Runs when the manual, its builder, or the web UI's fonts and mark change
+# on main, and by hand. The site is what `make docs` builds (dist/docs),
+# after `make docs-check` has passed. Pages must be enabled for the
+# repository with "GitHub Actions" as its source.
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/manual/**
+      - tools/docsite/**
+      - internal/webd/ui/fonts/**
+      - internal/webd/ui/favicon.svg
+      - .github/workflows/docs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; one under way is left to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/docsite/go.mod
+          cache-dependency-path: tools/docsite/go.sum
+
+      - name: Check and build the manual
+        run: make docs-check docs
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

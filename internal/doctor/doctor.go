@@ -1,5 +1,5 @@
 // Package doctor runs the host preflight checks from architecture §6.1 and
-// hardware.md, and produces a single paste-able report.
+// docs/manual/hardware.md, and produces a single paste-able report.
 package doctor
 
 import (
@@ -501,7 +501,7 @@ func checkRadios(r *Report, opts Options) {
 		return
 	}
 	if len(radios) == 0 {
-		r.add(Warn, "radios", "no Wi-Fi radios found", "plug in a mesh-capable adapter; see docs/hardware.md")
+		r.add(Warn, "radios", "no Wi-Fi radios found", "plug in a mesh-capable adapter; see docs/manual/hardware.md")
 		return
 	}
 	meshCapable := 0
@@ -550,7 +550,7 @@ func checkRadios(r *Report, opts Options) {
 		r.add(st, "radio "+rd.Phy, detail, "")
 	}
 	if meshCapable == 0 {
-		r.add(Fail, "mesh-capable radios", "none of the radios supports mesh point", "use an adapter from docs/hardware.md")
+		r.add(Fail, "mesh-capable radios", "none of the radios supports mesh point", "use an adapter from docs/manual/hardware.md")
 	} else {
 		r.add(Pass, "mesh-capable radios", fmt.Sprint(meshCapable), "")
 	}

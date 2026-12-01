@@ -109,7 +109,7 @@ elif [ -r "/lib/modules/${KREL}/build/.config" ]; then CFG="$(cat "/lib/modules/
 fi
 if [ -n "$CFG" ] && echo "$CFG" | grep -q '^CONFIG_BATMAN_ADV=y'; then
   echo "!! CONFIG_BATMAN_ADV=y: batman-adv is built into this kernel and cannot be replaced." >&2
-  echo "   This board needs a Trellis-built kernel (see docs/hardware.md)." >&2
+  echo "   This board needs a Trellis-built kernel (see docs/manual/hardware.md)." >&2
   exit 1
 fi
 

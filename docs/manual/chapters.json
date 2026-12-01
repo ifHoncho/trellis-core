@@ -1,0 +1,62 @@
+{
+  "title": "Trellis manual",
+  "repo": "https://github.com/ifHoncho/trellis-core",
+  "branch": "main",
+  "groups": [
+    {
+      "title": "Introduction",
+      "chapters": [
+        {"id": "overview", "title": "What Trellis is", "description": "This chapter describes the nodes, the clients, the mesh and the client network."},
+        {"id": "hardware", "title": "Supported hardware", "description": "This chapter lists the boards, radios and adapters that Trellis supports, and how a node uses each radio."}
+      ]
+    },
+    {
+      "title": "Installation",
+      "chapters": [
+        {"id": "install-image", "title": "Installing from an image", "description": "This chapter describes how to verify a release image, write it to a microSD card or eMMC, and start the node."},
+        {"id": "setup-phone", "title": "Setting a node up from a phone", "description": "The setup wizard gives a new node its callsign, operator account and mesh profile. This chapter describes the wizard."},
+        {"id": "install-deploy", "title": "Installing with trellis-deploy", "description": "`trellis-deploy` installs and sets up a list of nodes from one computer over SSH. This chapter describes a first deployment."},
+        {"id": "install-manual", "title": "Installing one node by hand", "description": "This chapter describes how to install the Trellis packages on one node that runs Debian or Raspberry Pi OS."}
+      ]
+    },
+    {
+      "title": "Operation",
+      "chapters": [
+        {"id": "clients", "title": "Connecting clients", "description": "This chapter describes how to connect phones, laptops and other clients to a node by Wi-Fi or Ethernet."},
+        {"id": "web-ui", "title": "The web UI", "description": "This chapter describes the pages of the web UI, how to sign in, and how a change is applied."},
+        {"id": "radios", "title": "Radios and mesh links", "description": "This chapter describes how to assign radios to mesh links, read the channel load, survey the channels and select a channel width."},
+        {"id": "uplink", "title": "Sharing an uplink", "description": "One or more nodes can share an uplink with the mesh. This chapter describes the setup and the failover between gateways."},
+        {"id": "voice", "title": "Push-to-talk voice", "description": "This chapter describes how to turn voice on, connect a headset and a PTT switch, and set up talk groups."},
+        {"id": "atak", "title": "ATAK on a Trellis mesh", "description": "This chapter describes how to set up ATAK on the clients, check that position reports reach every client, and show nodes on the map."},
+        {"id": "site-link", "title": "Linking sites over the internet", "description": "A site link joins two or more meshes into one network over the internet. This chapter describes how to set one up."}
+      ]
+    },
+    {
+      "title": "Configuration",
+      "chapters": [
+        {"id": "mesh-changes", "title": "Changing the whole mesh", "description": "A change of mesh profile can be sent to every node at once. This chapter describes the procedure and what happens to a node that misses the change."},
+        {"id": "access", "title": "Access and the operator account", "description": "This chapter describes the operator account, SSH keys, and access to a node from the uplink network."},
+        {"id": "regulatory", "title": "Regulatory modes", "description": "This chapter describes the regulatory modes of the radios and how to change the mode."}
+      ]
+    },
+    {
+      "title": "Maintenance",
+      "chapters": [
+        {"id": "upgrades", "title": "Upgrading nodes", "description": "This chapter describes how to upgrade one node or the whole mesh to a new release, and how to return to the previous release."},
+        {"id": "os-updates", "title": "OS updates", "description": "This chapter describes how to check for and install operating system updates on a node."},
+        {"id": "trials", "title": "Trying a new driver, firmware or board file", "description": "A new driver, firmware or HaLow board file can run on trial before it is kept. This chapter describes the procedure."},
+        {"id": "troubleshooting", "title": "When something is wrong", "description": "This chapter describes the alerts, the diagnostic tools, and the procedures for the faults that a node identifies."}
+      ]
+    },
+    {
+      "title": "Reference",
+      "chapters": [
+        {"id": "meshctl", "title": "Command line (meshctl)", "description": "This chapter lists every `meshctl` command, by area."},
+        {"id": "config-files", "title": "Configuration files", "description": "This chapter describes the node configuration file and the mesh profile, and lists their settings."},
+        {"id": "trellis-deploy", "title": "trellis-deploy", "description": "This chapter describes the nodes file, the stages of a run, and every option of `trellis-deploy`."},
+        {"id": "api", "title": "HTTP API", "description": "This chapter describes the HTTP API that the web UI uses. Scripts and integrations can use the same API."},
+        {"id": "security", "title": "Security", "description": "This chapter describes what Trellis protects, what the operator must protect, and what remains open."}
+      ]
+    }
+  ]
+}

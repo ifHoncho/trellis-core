@@ -2,7 +2,7 @@
 #
 # Keyed by USB VID:PID, PCI ID and driver. Values marked "reported" come from
 # public reports and have not been measured on Trellis nodes; the procedure
-# in docs/hardware.md replaces them with measured figures.
+# in docs/manual/hardware.md replaces them with measured figures.
 #
 # Fields:
 #   match.usb / match.pci   lower-case hex "vendor:product" ids

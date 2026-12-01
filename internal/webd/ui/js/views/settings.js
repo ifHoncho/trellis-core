@@ -64,7 +64,7 @@ function wifiSection(d, st) {
           { error: err('ap.passphrase'), hint: kept ? h('span', 'Custom passphrase set. ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); ap.passphrase = ''; redraw(); } }, 'Revert to generated')) : '8–63 characters. Empty: auto-generated.' })),
       h('div.fields',
         field('Band', select(ap, 'band', [['5g', '5 GHz (preferred)'], ['2g', '2.4 GHz']], { after: () => { ap.channel = 0; } }),
-          { error: err('ap.band'), hint: 'Falls back to 2.4 GHz if the radio cannot run a 5 GHz AP. Never on the mesh channel.' }),
+          { error: err('ap.band'), hint: 'Falls back to 2.4 GHz if the radio cannot run a 5 GHz AP. Shared radio: band and channel of the mesh link.' }),
         field('Channel', h('input.input', { type: 'number', min: '0', value: ap.channel || '', placeholder: 'automatic', oninput: (e) => { ap.channel = e.target.value === '' ? 0 : Number(e.target.value); redraw(); } }),
           { error: err('ap.channel'), hint: 'Empty: automatic, non-DFS. Any supported channel; DFS channels start after a CAC of 1 min or more.' }),
         // Ignored since the node has one regulatory domain (the profile's):
@@ -243,7 +243,7 @@ function profileSection(d, st) {
         h('div.row',
           button('Add a mesh link', () => { (p.links ||= []).push(nextLink([p.radio, ...p.links], p.regulatory.country, myBands)); redraw(); }, 'small', { disabled: 1 + (p.links || []).length >= 10 }),
           h('span.hint', 'One radio per link, typically one per band. Routing uses the fastest path across links. ',
-            (p.links || []).length ? 'Order applies to nodes with fewer radios than links: links are taken in order. Put the fastest link first. Nodes on different links connect through a node carrying both.' : '')),
+            (p.links || []).length ? 'Order applies to nodes with fewer radios than links: links are taken in order. Put the link most nodes must use first. Nodes on different links connect through a node carrying both.' : '')),
         h('div.fields',
           field('Regulatory mode', select(p.regulatory, 'mode', [['country', 'Country: national channel and power limits'], ['unrestricted', 'Unrestricted: hardware limits only']]), { error: ui.fields['regulatory.mode'] }),
           field('Country', input(p.regulatory, 'country', { maxlength: '2', autocapitalize: 'characters' }), { error: ui.fields['regulatory.country'], hint: 'ISO 3166 code, e.g. US.' })),

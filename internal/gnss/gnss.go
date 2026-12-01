@@ -211,7 +211,7 @@ func apply(st *State, line []byte, now time.Time) {
 			// AltM is the ellipsoid height: gpsd's altHAE, or sea level
 			// plus the geoid separation. gpsd before 3.20 gives sea level
 			// alone ("alt"), which is no ellipsoid height (tens of metres
-			// off): no height then (docs/hardware.md).
+			// off): no height then (docs/manual/hardware.md).
 			switch {
 			case r.AltHAE != nil:
 				st.AltM, st.HasAlt = *r.AltHAE, true

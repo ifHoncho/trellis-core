@@ -603,7 +603,7 @@ func (p *Plan) planLinks(in Input, bands []string) {
 		case p.hasLink():
 			p.note("info", code, "No radio for %s: meshing on %s only.", p.linkBand(i, bands[i]), p.carried(bands))
 		case i == 0:
-			p.note("error", code, "no radio can carry the %s mesh: %s. Plug in an adapter that supports mesh point (docs/hardware.md lists tested ones)", bands[0], ineligibleSummary(in))
+			p.note("error", code, "no radio can carry the %s mesh: %s. Plug in an adapter that supports mesh point (docs/manual/hardware.md lists tested ones)", bands[0], ineligibleSummary(in))
 		default:
 			// The first link is reported as the fault (above, or by its
 			// pin or its disabled role); this one only adds its band.

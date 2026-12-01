@@ -10,9 +10,9 @@ runs and is tested, not a layer of half-built parts.
   lab that runs real multi-node meshes in network namespaces.
 - **Encrypted mesh.** 802.11s with SAE on every radio link, batman-adv
   (BATMAN_V) routing on top, automatic radio detection and role assignment.
-- **Flat client network.** Every device on every node is on one IPv4
+- **Flat client network.** Every client on every node is on one IPv4
   network; names under `.mesh` resolve everywhere; each node is the same
-  gateway address for its own devices; roaming devices keep their address.
+  gateway address for its own clients; roaming clients keep their address.
   Tested at 50 nodes in the lab.
 - **Internet sharing and failover.** Any node with an uplink shares it; when
   a gateway fails, new connections flow again within 5 seconds, and
@@ -21,7 +21,7 @@ runs and is tested, not a layer of half-built parts.
   listeners, with the measured counters to prove it.
 - **Web UI and API.** A node is set up and run from a phone's browser: a
   setup wizard (join a mesh by scanning a QR code, or start one), a live
-  map of the mesh, radios, devices, internet and settings. Everything in
+  map of the mesh, radios, clients, internet and settings. Everything in
   the UI is in a documented HTTP/JSON API.
 - **Several mesh links at once.** A node meshes on every band it has a
   radio for (2.4 GHz, 5 GHz, 6 GHz, Wi-Fi HaLow) at the same time, and
@@ -75,7 +75,7 @@ runs and is tested, not a layer of half-built parts.
   with the survey one step away (in 0.3.0, tested in the lab; on radios
   next).
 - **The node as its phone's GPS:** a node with a GNSS receiver feeds it
-  to ATAK on its own devices as an external GPS; a node without one
+  to ATAK on its own clients as an external GPS; a node without one
   takes its position from its own phone (in 0.3.0, tested in the lab;
   phones next).
 - **Push-to-talk voice:** talk groups across the mesh, with a headset
@@ -100,7 +100,6 @@ runs and is tested, not a layer of half-built parts.
 - **Re-keying a whole mesh from one node,** with keys of each node's own,
   so that a lost or captured node can be shut out without visiting every
   other one.
-
 - **Team awareness with GNSS:** nodes record where the mesh reaches, for
   range figures and a coverage map, and link their marker to their user's.
   Positions stay inside the mesh unless the operator chooses otherwise.

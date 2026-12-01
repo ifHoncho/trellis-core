@@ -15,8 +15,8 @@ shared internet and a web UI that runs on a phone.
   links run at the same time; traffic takes the fastest path to each node,
   and nodes with different radios still mesh with each other.
 - **One network for everyone.** Phones and laptops join their own node's
-  Wi-Fi (or plug in) and reach every other device on the mesh by address or
-  by name. A device keeps its address when it moves to another node.
+  Wi-Fi (or plug in) and reach every other client on the mesh by address or
+  by name. A client keeps its address when it moves to another node.
 - **Built for ATAK.** Multicast situational awareness works across the mesh
   out of the box, and goes only to the nodes that have listeners, so it
   keeps airtime free as the team grows.
@@ -37,29 +37,33 @@ shared internet and a web UI that runs on a phone.
 ## How it works
 
 Nodes link with 802.11s and SAE, and route with batman-adv, so the whole
-mesh is one flat IPv4 network: multicast, name lookup and device-to-device
+mesh is one flat IPv4 network: multicast, name lookup and client-to-client
 traffic work across it with no gateway in the way. Every node answers as
-the same gateway address for its own devices and forwards internet traffic
+the same gateway address for its own clients and forwards internet traffic
 to whichever node has the best healthy uplink. A single Go daemon owns the
 node's whole network state and keeps it in line with one declarative
 configuration. More in [docs/architecture.md](docs/architecture.md).
 
 Trellis targets meshes of 1 to 50 nodes on Debian-family Linux and runs on
 common single-board computers with standard Wi-Fi adapters
-([docs/hardware.md](docs/hardware.md)).
+([Supported hardware](docs/manual/hardware.md)).
 
 ## Get started
 
-- [Getting started](docs/guide.md): install Trellis on your devices from
-  your computer, in six steps, and join the mesh with a phone.
-- [Installing from an image](docs/reference.md#installing-from-an-image):
-  a release's disk image for a supported board, written to a microSD card
-  or eMMC.
-- [Reference](docs/reference.md): every option, single-device installs,
-  upgrades, radios, the web UI.
-- [Supported hardware](docs/hardware.md): boards, radios, and how to test
-  an adapter.
-- [ATAK](docs/atak.md): settings for phones on the mesh.
+- [What Trellis is](docs/manual/overview.md): the nodes, the clients, the
+  mesh and the client network.
+- [Installing from an image](docs/manual/install-image.md): a release's
+  disk image for a supported board, written to a microSD card or eMMC.
+- [Installing with trellis-deploy](docs/manual/install-deploy.md): install
+  Trellis on a set of nodes from one computer, and join the mesh with a
+  phone.
+- [Supported hardware](docs/manual/hardware.md): boards, radios, and how
+  to test an adapter.
+- [ATAK on a Trellis mesh](docs/manual/atak.md): settings for phones on
+  the mesh.
+
+The other chapters of the manual are listed under
+[Documentation](#documentation).
 
 For developers:
 
@@ -74,16 +78,22 @@ make deb        # dist/deb/ packages for Debian, Ubuntu and Raspberry Pi OS
 
 ## Documentation
 
-| Doc | What's in it |
+The manual is published as a site at
+<https://ifhoncho.github.io/trellis-core/>. The same chapters are in
+`docs/manual/`.
+
+| Document | Content |
 |---|---|
-| [docs/guide.md](docs/guide.md) | Getting started: the first-time setup, step by step |
-| [docs/reference.md](docs/reference.md) | Installing, upgrading and running nodes, in detail |
-| [docs/hardware.md](docs/hardware.md) | What a node needs; supported radios |
+| Manual: introduction | [What Trellis is](docs/manual/overview.md), [Supported hardware](docs/manual/hardware.md) |
+| Manual: installation | [Installing from an image](docs/manual/install-image.md), [Setting a node up from a phone](docs/manual/setup-phone.md), [Installing with trellis-deploy](docs/manual/install-deploy.md), [Installing one node by hand](docs/manual/install-manual.md) |
+| Manual: operation | [Connecting clients](docs/manual/clients.md), [The web UI](docs/manual/web-ui.md), [Radios and mesh links](docs/manual/radios.md), [Sharing an uplink](docs/manual/uplink.md), [Push-to-talk voice](docs/manual/voice.md), [ATAK on a Trellis mesh](docs/manual/atak.md), [Linking sites over the internet](docs/manual/site-link.md) |
+| Manual: configuration | [Changing the whole mesh](docs/manual/mesh-changes.md), [Access and the operator account](docs/manual/access.md), [Regulatory modes](docs/manual/regulatory.md) |
+| Manual: maintenance | [Upgrading nodes](docs/manual/upgrades.md), [OS updates](docs/manual/os-updates.md), [Trying a new driver, firmware or board file](docs/manual/trials.md), [When something is wrong](docs/manual/troubleshooting.md) |
+| Manual: reference | [Command line (meshctl)](docs/manual/meshctl.md), [Configuration files](docs/manual/config-files.md), [trellis-deploy](docs/manual/trellis-deploy.md), [HTTP API](docs/manual/api.md), [Security](docs/manual/security.md) |
 | [docs/architecture.md](docs/architecture.md) | Requirements, design, and the reasoning behind each decision |
 | [docs/api.md](docs/api.md) | The HTTP/JSON API behind the web UI and `meshctl` |
 | [docs/security.md](docs/security.md) | What Trellis protects, from whom, and what it does not protect yet |
-| [docs/atak.md](docs/atak.md) | ATAK on the mesh |
-| [docs/roadmap.md](docs/roadmap.md) | What's done and what's next |
+| [docs/roadmap.md](docs/roadmap.md) | What is done and what comes next |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
 | [docs/dev/](docs/dev/layout.md) | Code layout, building, testing |
 

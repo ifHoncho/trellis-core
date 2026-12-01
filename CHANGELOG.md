@@ -4,27 +4,59 @@
 
 ### Documentation
 
-- **Installing from an image:** a new reference section lists the disk
-  images a release includes and the boards they are for, and gives the
-  procedure to download, verify and write an image to a microSD card or
-  eMMC. The guide, README and hardware page point to it.
-- **Command line (meshctl):** the reference lists every `meshctl`
-  command, with the commands that require root.
-- **Configuration files:** the reference describes `node.yaml` and
-  `profile.yaml`, links to their examples, and gives the procedure to
-  validate and apply a change.
-- **Troubleshooting:** procedures for a node that does not join the mesh,
-  clients without internet, `.mesh` names that do not resolve and a web
-  UI that does not load.
-- Corrected: a node installed by `trellis-deploy` has no operator account
-  until one is set up in the web UI. The web UI table gains the Voice
-  page; the `--repo` option is listed; the README status and the roadmap
-  describe 0.3.0.
+- **Manual:** the documentation for operators is now a manual of 25
+  chapters in `docs/manual/`. It replaces `docs/guide.md`,
+  `docs/reference.md`, `docs/hardware.md` and `docs/atak.md`. Links to
+  those pages change. The README lists the chapters. `make docs` builds
+  the manual as a site, published at
+  <https://ifhoncho.github.io/trellis-core/>.
+- Each task is a procedure with requirements, numbered steps and the
+  result. The procedures cover setup from a phone, the operator account,
+  mesh-wide changes, radio assignment, the channel survey, uplinks and
+  captive portals, the site link, the firewall, OS updates, upgrades and
+  voice. Option tables list one option per row.
+- **Installing from an image:** a new chapter lists the disk images a
+  release includes and the boards they are for, and gives the procedure
+  to download, verify and write an image to a microSD card or eMMC.
+  "Setting up a card" follows it.
+- **Command line (meshctl):** a chapter lists every `meshctl` command,
+  with the commands that require root.
+- **Configuration files:** a chapter lists every setting of `node.yaml`
+  and `profile.yaml` with its default, links to the examples, and gives
+  the procedure to validate and apply a change.
+- **When something is wrong:** procedures for a node that does not join
+  the mesh, clients without internet, `.mesh` names that do not resolve
+  and a web UI that does not load.
+- New chapters describe what Trellis is, how to connect clients, the web
+  UI, the HTTP API and security at the operator's level.
+- Corrected:
+  - A node installed by `trellis-deploy` has no operator account until
+    one is set up in the web UI.
+  - `meshctl upgrade --status` and `meshctl profile install` require
+    root.
+  - The regulatory mode is shown in Settings → System and in
+    `meshctl status`, not on the Overview page.
+  - The web UI table gains the Voice page; the `--repo` option is listed;
+    the README status and the roadmap describe 0.3.0.
 - The release steps sign the image's checksum.
+- "Node" and "client" replace "device" where a node or a client is meant.
 
 ### Command line
 
 - `meshctl`'s usage text lists `upgrade --mesh`.
+
+### Web UI
+
+- **New look:** the dusk and day themes take Meridian's colours and type.
+  The dusk theme uses warm black and bone with a tan accent. The day theme
+  uses white panels on neutral paper with black text and the same accent,
+  darkened. Page titles use
+  Archivo Black, text uses Inter, and figures and labels use JetBrains
+  Mono. The night theme and the editor themes keep their colours. The
+  status colours keep their meaning: green, amber, red and blue.
+- Corrected hints: a client AP on a shared radio uses the band and
+  channel of the mesh link. The mesh profile editor says to put the link
+  that most nodes must use first.
 
 ## 0.3.0: images, voice, site link and mesh upgrades
 
@@ -413,7 +445,7 @@ Fixes to `trellis-deploy`:
 
 Trellis now installs on a set of devices from one
 machine: list them, add your SSH key, create a mesh profile, deploy. The
-[guide](docs/guide.md) walks through it.
+[guide](docs/manual/install-deploy.md) walks through it.
 
 ### trellis-deploy
 
@@ -444,7 +476,7 @@ machine: list them, add your SSH key, create a mesh profile, deploy. The
   out. The passwords and the mesh secret are never written to the logs.
 - **`--setup`** puts your SSH key on the nodes (`ssh-copy-id`).
   Password-free sudo is a separate, explicit `--sudo-nopasswd`, with its
-  risks set out in the [reference](docs/reference.md#passwords-and-sudo).
+  risks set out in the [reference](docs/manual/install-deploy.md#passwords-and-sudo).
 - **`--new-mesh NAME --country CC`** makes a mesh profile with a fresh
   secret, on 2.4 GHz or `--band 5g`.
 - **The summary** gives each node's result and what `meshctl doctor`

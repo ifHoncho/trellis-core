@@ -39,7 +39,7 @@ ARCHES   = arm64 arm armv6 amd64
 # and tested on these only.
 VOICE_ARCHES = arm64 amd64
 
-.PHONY: image static lab-voice lab-rollout lab-sites lab-trial all build cross deb deb-test apt-repo apt-test deploy-test release publish deploy-tool fuzz test lab lab-scale check fmt vet gen clean deploy nodes band profile web-password web-wan ui-dev
+.PHONY: image static lab-voice lab-rollout lab-sites lab-trial all build cross deb deb-test apt-repo apt-test deploy-test release publish deploy-tool fuzz test lab lab-scale check fmt vet gen clean deploy nodes band profile web-password web-wan ui-dev docs docs-check
 
 all: build
 
@@ -119,6 +119,15 @@ DEBS  ?= $(DEB_OUT)
 image:
 	scripts/build-image.sh $(BOARD) $(DEBS) dist/image
 
+# The manual (docs/manual) as a static site in dist/docs. The builder is
+# its own Go module (tools/docsite), so its Markdown library stays out of
+# Trellis's.
+docs:
+	cd tools/docsite && go run . -root ../..
+
+docs-check:
+	cd tools/docsite && go vet . && go run . -root ../.. -check
+
 # trellis-deploy runs on the operator's computer, not on a node.
 DEPLOY_TOOL_OUT ?= dist/trellis-deploy
 deploy-tool:
@@ -179,7 +188,7 @@ vet:
 static:
 	@! $(GO) list -deps ./cmd/trellis ./cmd/trellis-deploy | grep -q 'ebitengine/purego' || { echo "cmd/trellis or cmd/trellis-deploy imports internal/opus; only the voice service may"; exit 1; }
 
-check: fmt vet static test
+check: fmt vet static test docs-check
 
 gen:
 	python3 -I tools/genconst/genconst.py --header /usr/include/linux/batman_adv.h --package batadv > internal/batadv/consts_gen.go

@@ -402,7 +402,7 @@ and driver. For each entry it records:
 - the kernel versions it was verified on;
 - quirks, such as no DFS channels in AP mode, or needing particular firmware.
 
-Adapter testing ([hardware.md](hardware.md)) fills it in, and anyone can
+Adapter testing ([manual/hardware.md](manual/hardware.md)) fills it in, and anyone can
 contribute an entry. A radio with no entry still works, on driver-reported
 values.
 
@@ -993,7 +993,7 @@ then to flooding.
      nodes (default 16; profile `batman.multicast_fanout`, always applied so
      removing it restores 16).
   3. Otherwise, flooding.
-- Recommended phone settings: [atak.md](atak.md).
+- Recommended phone settings: [manual/atak.md](manual/atak.md).
 
 **Why not flood mode:** some batman-adv deployments run with
 `multicast_mode=0` because voice has broken with optimisations on. We take
@@ -1452,7 +1452,7 @@ Validation-first keeps a bad config from ever reaching a running node.
   once and drops the last known positions (emissions control); in
   `node.yaml` it stops one node.
 - **The node and its own devices.** A node with a fix is its devices' GPS,
-  and a node without one takes a device's position (docs/atak.md §7–§8).
+  and a node without one takes a device's position (docs/manual/atak.md, "Nodes on the map" and "The node as the phone's GPS").
   meshd reads the SA group's datagrams that arrive on its own AP and
   client ports with a packet socket filtered in the kernel (whole IPv4
   UDP datagrams to 6969, not from `bat0` or `br-mesh`), **not** by
@@ -1634,7 +1634,7 @@ finding members. A Tailscale address already works as an endpoint.
   in gossip and every node warns while the mesh is mixed: a notice for
   another version of the same series, a warning for another series.
 
-**Hardware** (details in [hardware.md](hardware.md)):
+**Hardware** (details in [manual/hardware.md](manual/hardware.md)):
 
 | Class | What |
 |---|---|

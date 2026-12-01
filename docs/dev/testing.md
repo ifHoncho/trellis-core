@@ -625,7 +625,7 @@ zooms the page out, and its fixed bottom bar with it.
 
 ## Real nodes
 
-See [docs/hardware.md](../hardware.md) for what a node needs, and
+See [docs/manual/hardware.md](../manual/hardware.md) for what a node needs, and
 [building.md](building.md) for deploying to a set of test nodes.
 
 ### Reading routes in `meshctl status`

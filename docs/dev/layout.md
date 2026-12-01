@@ -170,7 +170,7 @@ in the folder is what a browser gets.
 | File | What it is |
 |---|---|
 | `index.html`, `app.css`, `favicon.svg` | the page, the three themes (dusk, day, night), the mark |
-| `fonts/` | Source Code Pro and Cantarell with their licences (SIL OFL 1.1) |
+| `fonts/` | JetBrains Mono, Inter and Archivo Black (Latin subsets, WOFF2) with their licences (SIL OFL 1.1) |
 | `js/theme.js` | sets the theme before the first paint |
 | `js/app.js` | session, routing, live data, the frame around every view |
 | `js/dom.js` | `h()` to build elements and `morph()` to change only what differs |

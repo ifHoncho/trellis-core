@@ -1,0 +1,161 @@
+/* Trellis manual. The web UI's faces and colours, which are Meridian's: its
+ * day theme in a light setting, its dusk theme in a dark one. Plain and
+ * quiet: hairlines, one accent, a reading column. */
+
+@font-face { font-family: "Trellis Sans"; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Trellis Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Trellis Display"; src: url("fonts/ArchivoBlack.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --sans: "Trellis Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Trellis Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --display: "Trellis Display", "Trellis Sans", system-ui, sans-serif;
+  --bg: #ffffff;
+  --bg-2: #f4f4f1;
+  --bg-3: #e9e9e4;
+  --line: #d9d9d2;
+  --line-2: #b9b9b0;
+  --ink: #0c0b0a;
+  --ink-2: #33322e;
+  --ink-3: #5f5e58;
+  --accent: #7a6036;
+  --accent-2: #5e4a2a;
+  --on-accent: #ffffff;
+  --warn: #a14e00;
+  --toc: 272px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0b0a;
+    --bg-2: #141310;
+    --bg-3: #1c1a16;
+    --line: #26241f;
+    --line-2: #3a372f;
+    --ink: #e7e2d6;
+    --ink-2: #b4ae9f;
+    --ink-3: #8f8a7a;
+    --accent: #ccad7a;
+    --accent-2: #dec192;
+    --on-accent: #0c0b0a;
+    --warn: #e9a93b;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--accent-2); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--bg); padding: 6px 10px; }
+
+/* Bar */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; padding: 0 20px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 400 17px/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.brand img { display: block; border-radius: 5px; }
+.brand-sub { color: var(--ink-3); font: 400 13px/1 var(--mono); letter-spacing: 0.14em; padding-left: 10px; border-left: 1px solid var(--line-2); }
+.bar .out { font-size: 15px; color: var(--ink-2); }
+
+/* Frame */
+.frame { display: grid; grid-template-columns: var(--toc) minmax(0, 1fr); }
+
+/* Chapters */
+.toc {
+  position: sticky; top: 56px; align-self: start;
+  height: calc(100vh - 56px); overflow-y: auto;
+  padding: 18px 14px 40px 20px;
+  border-right: 1px solid var(--line);
+  font-size: 15px;
+}
+.toc summary { list-style: none; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc .group {
+  margin: 18px 0 4px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a, .toc li .planned {
+  display: flex; gap: 10px;
+  padding: 4px 8px; border-radius: 3px;
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.toc li a:hover { background: var(--bg-3); }
+.toc li.here a { background: var(--bg-3); box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+.toc .n { font: 400 13px/1.6 var(--mono); color: var(--ink-3); min-width: 1.6em; }
+.toc .planned { color: var(--ink-3); cursor: default; }
+
+/* Page */
+main { padding: 28px 48px 80px; max-width: 54rem; }
+h1 { font: 400 2.1rem/1.15 var(--display); margin: 6px 0 14px; letter-spacing: -0.01em; text-transform: uppercase; }
+h2 { font-size: 1.45rem; line-height: 1.3; margin: 2.2em 0 0.5em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.8em 0 0.4em; }
+h4 { font-size: 1rem; margin: 1.5em 0 0.3em; }
+p, ul, ol, table, pre, dl { margin: 0 0 1em; }
+li { margin: 0.25em 0; }
+li > p { margin: 0.25em 0; }
+.chapter-no { margin: 18px 0 0; font: 600 13px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.08rem; color: var(--ink-2); }
+
+code {
+  font: 0.88em var(--mono);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.05em 0.3em;
+}
+pre {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-2);
+  border-radius: 3px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+pre code { background: none; border: 0; padding: 0; font-size: 0.85em; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; color: var(--ink-2); border-bottom: 1px solid var(--line-2); }
+td code { white-space: nowrap; }
+
+/* Contents */
+.contents dt { font-weight: 700; margin-top: 0.8em; }
+.contents dd { margin: 0.1em 0 0; color: var(--ink-2); }
+.contents .planned { color: var(--ink-3); }
+.tag { font: 400 12px var(--mono); color: var(--ink-3); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
+
+/* Foot */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); }
+.pager a { display: flex; flex-direction: column; text-decoration: none; font-weight: 700; }
+.pager a span { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.pager .next { text-align: right; margin-left: auto; }
+.source { font-size: 14px; margin-top: 2em; }
+.source a { color: var(--ink-3); }
+
+/* Phones: the chapters fold above the page. */
+@media (max-width: 860px) {
+  .frame { display: block; }
+  .toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 18px; }
+  .toc details:not([open]) summary::after { content: " ▸"; }
+  .toc details[open] summary::after { content: " ▾"; }
+  .toc summary { cursor: pointer; }
+  main { padding: 20px 18px 60px; }
+  h1 { font-size: 1.7rem; }
+  .brand-sub { display: none; }
+}
