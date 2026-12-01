@@ -7,23 +7,36 @@ restores the previous files.
 
 ## Starting a trial
 
-Run `meshctl trial begin` on the node, with a name for the trial and each
-file to replace:
+**Requirements:**
 
-```sh
-sudo meshctl trial begin halow-bcf --kind bcf --version "27 dBm" --module morse \
-     --file /lib/firmware/morse/bcf_board.bin=./bcf_27dbm.bin
-```
+- The new files on the node.
+- A shell on the node.
 
-1. The node backs up the files to be replaced, and records the trial.
-2. The node installs the new files, and reloads the module. With
-   `--reboot`, the module is not reloaded, and loads at the next boot.
-3. The node confirms the trial after 5 minutes of continuous health on
-   the radios of that driver.
+**Procedure:**
 
-   Healthy means that the radios are present, the mesh is up on their
-   links, and a peer is restored if one existed when the trial began.
-   Ignored radios are not checked.
+1. Start the trial with a name for it and each file to replace:
+
+   ```sh
+   sudo meshctl trial begin halow-bcf --kind bcf --version "27 dBm" --module morse \
+        --file /lib/firmware/morse/bcf_board.bin=./bcf_27dbm.bin
+   ```
+
+   The node backs up the files to be replaced, records the trial,
+   installs the new files and reloads the module.
+2. Run `meshctl trial` to follow the trial.
+
+   The node confirms the trial after 5 minutes of continuous health on
+   the radios of that driver. Healthy means that the radios are present,
+   the mesh is up on their links, and a peer is restored if one existed
+   when the trial began. Ignored radios are not checked.
+
+| Option | Function |
+|---|---|
+| `--file PLACE=NEWFILE` | Puts `NEWFILE` at `PLACE`. Repeat the option for more files. |
+| `--module MOD` | The kernel module that loads the files. The node reloads it at once, unless `--reboot` is given. |
+| `--kind KIND` | `module`, `firmware` or `bcf`. |
+| `--version TEXT` | A name for the new version. |
+| `--reboot` | Reloads nothing. The new files load at the next boot. |
 
 ## Automatic revert
 
@@ -53,7 +66,7 @@ another pending or armed trial replaces is refused.
 | `sudo meshctl trial revert NAME` | Restores the previous files, also after confirmation. |
 | `sudo meshctl trial rearm NAME` | Allows reverted files to be tried again. |
 
-Settings → System → **Driver trials** and `meshctl status` show the
+Settings → **System** → **Driver trials** and `meshctl status` show the
 trials. A revert raises an alert.
 
 ## Limits

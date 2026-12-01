@@ -36,7 +36,7 @@ loses that package at the upgrade. The `trellis` package replaces it.
 2. Open the **Voice** page.
 3. In the **This node** panel, turn on **Voice**.
 4. Under **Channel A**, select the **Talk group**, the **Ear** and the
-   volume.
+   **Volume**.
 5. Optional: to use a second talk group, set **Channel B** in the same
    way.
 6. Check **Audio device** and **PTT (channel A)**. **Automatic** selects
@@ -212,9 +212,12 @@ A land mobile radio can be bridged into a talk group (RoIP).
    node.
 2. Connect the carrier-sense output of the radio to the PTT input of the
    channel.
-3. Connect the PTT of the radio to an output, and name the output in
+3. Connect the PTT of the radio to an output of the node: a CM108 pin,
+   a serial control line or a GPIO line.
+4. On the **Voice** page, under the channel, enter the output in
    **Radio key** (`channels.a.key`): `cm108:<pin>`,
    `serial:<tty>:<rts|dtr>` or `gpio:<chip>:<line>`.
+5. Select **Review and save**. If the review opens, select **Apply**.
 
 Audio received by the radio is transmitted on the group. Audio on the
 group keys the radio, with a hang time of 0.3 s. The radio key is
@@ -227,8 +230,7 @@ transmits from a browser, through the node. Any signed-in user can use
 the console. The console requires voice to be on for the node
 (`voice.enable`). It does not require a headset on the node.
 
-1. Select **Start console**. Browsers require a click before they play
-   audio.
+1. Select **Start console**.
 2. Select the talk groups to monitor. Each group has its own volume, pan
    and mute.
 3. In **Talk on**, select the group to transmit on.
@@ -261,7 +263,7 @@ group.
 
 ### Browsers
 
-Opus runs on the node, so any current browser works: Firefox, Chrome,
+Any current browser works: Firefox, Chrome,
 Edge, Safari and mobile browsers. Each monitored group uses about
 256 kbit/s between the node and the browser while it is active, on the
 client AP or the LAN.

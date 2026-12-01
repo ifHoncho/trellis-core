@@ -4,6 +4,8 @@
 its user and team a self-forming, encrypted IP network, with ATAK support,
 shared internet and a web UI that runs on a phone.
 
+[Manual](https://ifhoncho.github.io/trellis-core/) · [Releases](https://github.com/ifHoncho/trellis-core/releases) · [Changelog](CHANGELOG.md)
+
 ![The node's overview page: the mesh map, nodes, internet, devices and radios](docs/images/overview.png)
 
 ## What it does
@@ -21,8 +23,8 @@ shared internet and a web UI that runs on a phone.
   out of the box, and goes only to the nodes that have listeners, so it
   keeps airtime free as the team grows.
 - **Shares the internet.** Any node with an uplink (a wired line, an LTE or
-  satellite router) shares it with the whole mesh, automatically. When it fails, traffic
-  moves to the next-best uplink within seconds.
+  satellite router) shares it with the whole mesh, automatically. When it
+  fails, traffic moves to the next-best uplink within seconds.
 - **Run from a browser.** Set a node up by scanning a QR code with a
   phone, then watch the mesh live, see link speeds and routes, share the
   Wi-Fi code and change settings. Every change says what it will interrupt
@@ -34,68 +36,22 @@ shared internet and a web UI that runs on a phone.
 |---|---|
 | ![A live map of the mesh with link speeds](docs/images/mesh.png) | ![The Wi-Fi join code on a phone](docs/images/phone-devices.png) |
 
-## How it works
-
-Nodes link with 802.11s and SAE, and route with batman-adv, so the whole
-mesh is one flat IPv4 network: multicast, name lookup and client-to-client
-traffic work across it with no gateway in the way. Every node answers as
-the same gateway address for its own clients and forwards internet traffic
-to whichever node has the best healthy uplink. A single Go daemon owns the
-node's whole network state and keeps it in line with one declarative
-configuration. More in [docs/architecture.md](docs/architecture.md).
-
-Trellis targets meshes of 1 to 50 nodes on Debian-family Linux and runs on
-common single-board computers with standard Wi-Fi adapters
-([Supported hardware](docs/manual/hardware.md)).
-
 ## Get started
 
-- [What Trellis is](docs/manual/overview.md): the nodes, the clients, the
-  mesh and the client network.
-- [Installing from an image](docs/manual/install-image.md): a release's
-  disk image for a supported board, written to a microSD card or eMMC.
-- [Installing with trellis-deploy](docs/manual/install-deploy.md): install
-  Trellis on a set of nodes from one computer, and join the mesh with a
-  phone.
-- [Supported hardware](docs/manual/hardware.md): boards, radios, and how
-  to test an adapter.
-- [ATAK on a Trellis mesh](docs/manual/atak.md): settings for phones on
-  the mesh.
+1. Check the boards and radios in [Supported hardware](https://ifhoncho.github.io/trellis-core/hardware.html).
+2. Choose an installation method in
+   [Installation overview](https://ifhoncho.github.io/trellis-core/install.html). Most installations use
+   `trellis-deploy` from a computer. A board with a Trellis image, such
+   as the Raspberry Pi CM4, is installed from the image.
+3. Download the image or `trellis-deploy` from the newest
+   [release](https://github.com/ifHoncho/trellis-core/releases), and
+   follow the chapter for the method.
+4. Connect phones and laptops as
+   [Connecting clients](https://ifhoncho.github.io/trellis-core/clients.html) describes. For ATAK, see
+   [ATAK on a Trellis mesh](https://ifhoncho.github.io/trellis-core/atak.html).
 
-The other chapters of the manual are listed under
-[Documentation](#documentation).
-
-For developers:
-
-```sh
-make            # bin/trellis (meshd, meshctl and webd in one binary)
-make test       # unit tests
-make ui-dev     # the web UI on http://127.0.0.1:8480 against demo data
-make lab        # a 3-node mesh in network namespaces (needs batman-adv loaded)
-make cross      # dist/ binaries for arm64, armv7 and amd64
-make deb        # dist/deb/ packages for Debian, Ubuntu and Raspberry Pi OS
-```
-
-## Documentation
-
-The manual is published as a site at
-<https://ifhoncho.github.io/trellis-core/>. The same chapters are in
-`docs/manual/`.
-
-| Document | Content |
-|---|---|
-| Manual: introduction | [What Trellis is](docs/manual/overview.md), [Supported hardware](docs/manual/hardware.md) |
-| Manual: installation | [Installing from an image](docs/manual/install-image.md), [Setting a node up from a phone](docs/manual/setup-phone.md), [Installing with trellis-deploy](docs/manual/install-deploy.md), [Installing one node by hand](docs/manual/install-manual.md) |
-| Manual: operation | [Connecting clients](docs/manual/clients.md), [The web UI](docs/manual/web-ui.md), [Radios and mesh links](docs/manual/radios.md), [Sharing an uplink](docs/manual/uplink.md), [Push-to-talk voice](docs/manual/voice.md), [ATAK on a Trellis mesh](docs/manual/atak.md), [Linking sites over the internet](docs/manual/site-link.md) |
-| Manual: configuration | [Changing the whole mesh](docs/manual/mesh-changes.md), [Access and the operator account](docs/manual/access.md), [Regulatory modes](docs/manual/regulatory.md) |
-| Manual: maintenance | [Upgrading nodes](docs/manual/upgrades.md), [OS updates](docs/manual/os-updates.md), [Trying a new driver, firmware or board file](docs/manual/trials.md), [When something is wrong](docs/manual/troubleshooting.md) |
-| Manual: reference | [Command line (meshctl)](docs/manual/meshctl.md), [Configuration files](docs/manual/config-files.md), [trellis-deploy](docs/manual/trellis-deploy.md), [HTTP API](docs/manual/api.md), [Security](docs/manual/security.md) |
-| [docs/architecture.md](docs/architecture.md) | Requirements, design, and the reasoning behind each decision |
-| [docs/api.md](docs/api.md) | The HTTP/JSON API behind the web UI and `meshctl` |
-| [docs/security.md](docs/security.md) | What Trellis protects, from whom, and what it does not protect yet |
-| [docs/roadmap.md](docs/roadmap.md) | What is done and what comes next |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
-| [docs/dev/](docs/dev/layout.md) | Code layout, building, testing |
+The [manual](https://ifhoncho.github.io/trellis-core/) also covers operation, configuration, maintenance and
+troubleshooting. Its source is in [docs/manual/](docs/manual/).
 
 ## Status
 
@@ -108,9 +64,41 @@ disk images for supported boards (the first is for the Raspberry Pi
 CM4). Push-to-talk voice and linking sites over the internet are
 previews in 0.3.0, tested in the lab. Wi-Fi HaLow is in progress; field
 testing is next.
-The current release is **0.3.0, an alpha**
-([changes](CHANGELOG.md)). See the
-[roadmap](docs/roadmap.md).
+
+The current release is **0.3.0, an alpha** ([changes](CHANGELOG.md)).
+What comes next is in the [roadmap](docs/roadmap.md).
+
+## How it works
+
+Nodes link with 802.11s and SAE, and route with batman-adv, so the whole
+mesh is one flat IPv4 network: multicast, name lookup and client-to-client
+traffic work across it with no gateway in the way. Every node answers as
+the same gateway address for its own clients and forwards internet traffic
+to whichever node has the best healthy uplink. A single Go daemon owns the
+node's whole network state and keeps it in line with one declarative
+configuration.
+
+Trellis targets meshes of 1 to 50 nodes on Debian-family Linux and runs on
+common single-board computers with standard Wi-Fi adapters.
+
+## For developers
+
+```sh
+make            # bin/trellis (meshd, meshctl and webd in one binary)
+make test       # unit tests
+make ui-dev     # the web UI on http://127.0.0.1:8480 against demo data
+make lab        # a 3-node mesh in network namespaces (needs batman-adv loaded)
+make cross      # dist/ binaries for arm64, armv7 and amd64
+make deb        # dist/deb/ packages for Debian, Ubuntu and Raspberry Pi OS
+make docs       # the manual as a site in dist/docs
+```
+
+| Document | Content |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Requirements, design, and the reasoning behind each decision |
+| [docs/api.md](docs/api.md) | The HTTP/JSON API behind the web UI and `meshctl` |
+| [docs/security.md](docs/security.md) | What Trellis protects, from whom, and what it does not protect yet |
+| [docs/dev/](docs/dev/layout.md) | Code layout, building, testing |
 
 ## Licence
 

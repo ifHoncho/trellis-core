@@ -2,6 +2,16 @@
   "title": "Trellis manual",
   "repo": "https://github.com/ifHoncho/trellis-core",
   "branch": "main",
+  "tasks": [
+    {"task": "Check that a board and its radios are supported", "chapter": "hardware"},
+    {"task": "Install Trellis on new nodes", "chapter": "install"},
+    {"task": "Connect a phone or laptop to a node", "chapter": "clients"},
+    {"task": "Set up ATAK on the clients", "chapter": "atak"},
+    {"task": "Share an internet uplink with the mesh", "chapter": "uplink"},
+    {"task": "Change the mesh profile on every node", "chapter": "mesh-changes"},
+    {"task": "Upgrade the mesh to a new release", "chapter": "upgrades"},
+    {"task": "Find the cause of an alert or a fault", "chapter": "troubleshooting"}
+  ],
   "groups": [
     {
       "title": "Introduction",
@@ -13,6 +23,7 @@
     {
       "title": "Installation",
       "chapters": [
+        {"id": "install", "title": "Installation overview", "description": "This chapter describes the three installation methods, and which method to use for each board."},
         {"id": "install-image", "title": "Installing from an image", "description": "This chapter describes how to verify a release image, write it to a microSD card or eMMC, and start the node."},
         {"id": "setup-phone", "title": "Setting a node up from a phone", "description": "The setup wizard gives a new node its callsign, operator account and mesh profile. This chapter describes the wizard."},
         {"id": "install-deploy", "title": "Installing with trellis-deploy", "description": "`trellis-deploy` installs and sets up a list of nodes from one computer over SSH. This chapter describes a first deployment."},

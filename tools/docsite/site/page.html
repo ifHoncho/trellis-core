@@ -36,8 +36,18 @@
 {{if .Contents}}
   <h1>{{.Site.Title}}</h1>
   <p class="lede">This manual describes how to install, set up, operate and maintain a Trellis mesh.</p>
+  {{with .Site.Tasks}}
+  <h2>Common tasks</h2>
+  <table class="tasks">
+    <thead><tr><th>Task</th><th>Chapter</th></tr></thead>
+    <tbody>
+    {{range .}}<tr><td>{{inline .Task}}</td><td><a href="{{.Chapter.ID}}.html">{{inline .Chapter.Title}}</a></td></tr>
+    {{end}}</tbody>
+  </table>
+  {{end}}
+  <h2>Chapters</h2>
   {{range .Site.Groups}}
-  <h2>{{.Title}}</h2>
+  <h3>{{.Title}}</h3>
   <dl class="contents">
     {{range .Chapters}}
     <dt>{{if .Written}}<a href="{{.ID}}.html">{{.Title}}</a>{{else}}<span class="planned">{{.Title}}</span> <span class="tag">Not written yet</span>{{end}}</dt>
@@ -48,6 +58,16 @@
 {{else}}
   <p class="chapter-no">Chapter {{.Chapter.Number}}</p>
   <h1>{{.Chapter.Title}}</h1>
+  {{.Chapter.Intro}}
+  {{if ge (len .Chapter.Sections) 4}}
+  <nav class="sections" aria-label="Sections">
+    <p>In this chapter</p>
+    <ul>
+      {{range .Chapter.Sections}}<li><a href="#{{.ID}}">{{inline .Title}}</a></li>
+      {{end}}
+    </ul>
+  </nav>
+  {{end}}
   {{.Chapter.Body}}
   <footer class="pager">
     {{if .Prev}}<a class="prev" href="{{.Prev.ID}}.html"><span>Previous</span>{{.Prev.Title}}</a>{{else}}<span></span>{{end}}

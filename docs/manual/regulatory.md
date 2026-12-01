@@ -17,7 +17,7 @@ channel plan.
 
 ## Where the mode is shown
 
-The active mode is shown in Settings → System and in `meshctl status`.
+The active mode is shown in Settings → **System** and in `meshctl status`.
 
 While the mesh is in unrestricted mode, a banner shows it on every page.
 **Dismiss** reduces the banner to a "U" marker in the corner, in that

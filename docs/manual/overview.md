@@ -83,12 +83,6 @@ within seconds. See [Sharing an uplink](uplink.md).
 
 ## Installation
 
-There are three ways to install Trellis:
-
-- For a board with a Trellis image, write the image to the storage of the
-  board. See [Installing from an image](install-image.md).
-- For several nodes that run Debian, Ubuntu or Raspberry Pi OS, use
-  `trellis-deploy` from a computer. See
-  [Installing with trellis-deploy](install-deploy.md).
-- For one node, install the packages on the node. See
-  [Installing one node by hand](install-manual.md).
+There are three ways to install Trellis: from an image, with
+`trellis-deploy` from a computer, or by hand on one node. To choose the
+method for a board, see [Installation overview](install.md).

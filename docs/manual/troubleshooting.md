@@ -16,7 +16,7 @@ and the procedures for the faults that a node identifies.
 - **`sudo meshctl doctor`** checks the kernel, batman-adv, the radios,
   the helper programs and the configuration. Its report is formatted for
   a bug report.
-- **Hardware.** Settings → System → **Hardware** shows the CPU
+- **Hardware.** Settings → **System** → **Hardware** shows the CPU
   temperature, CPU and memory use with 3 minutes of history, storage,
   supply voltage, radio temperatures and PCIe links. In
   `meshctl status`, the `host:` line shows the same.
@@ -93,7 +93,7 @@ The procedures below start from `meshctl status` on the node. The
    connection, the browser warns about the self-signed certificate of the
    node. Accept the certificate.
 3. From the uplink network, the web UI answers only while
-   **Web UI from uplink** is on. Turn it on in Settings → Access, or with
+   **Web UI from uplink** is on. Turn it on in Settings → **Access**, or with
    `meshctl web wan-access on`. A node in setup mode does not serve the
    web UI on its uplink network.
 

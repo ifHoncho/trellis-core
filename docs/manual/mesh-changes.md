@@ -55,14 +55,13 @@ See [Command line (meshctl)](meshctl.md#mesh-profile).
 - When the mesh is partitioned and both partitions change the mesh
   profile, the two changes are reconciled when the partitions merge. The
   later change applies everywhere. The node that detects the conflict
-  saves the other profile to a file and raises an alert, so that the
-  other profile can be sent again.
+  saves the other profile to a file and raises an alert. The saved
+  profile can be sent again.
 
 ## A pending change
 
 Until the switchover, every page shows the pending change in a banner.
-No second mesh-wide change can be sent before the switchover, because it
-would replace the first.
+No second mesh-wide change can be sent before the switchover.
 
 - To correct a pending change, select **Replace…** in the banner. The
   editors open on the pending profile. Make the correction and send it.
@@ -95,9 +94,9 @@ No change silently overrides another.
 A profile can be installed on one node without a change to the other
 nodes. Use this for a node that missed a change and cannot find the mesh.
 
-1. On a node of the mesh, open Settings → Mesh profile →
+1. On a node of the mesh, open Settings → **Mesh profile** →
    **Share profile**, and select **Download file**.
-2. On the node that missed the change, open Settings → Mesh profile →
+2. On the node that missed the change, open Settings → **Mesh profile** →
    **Install another profile**.
 3. Paste the contents of the file in **Profile code**.
 4. Select **Review and install**.
@@ -114,7 +113,7 @@ node of the mesh. Copy `mesh.yaml` to the other node, and run
 A new node joins the mesh with the mesh profile. The profile holds the
 mesh secret. Share it with authorized personnel only.
 
-1. On a node of the mesh, open Settings → Mesh profile →
+1. On a node of the mesh, open Settings → **Mesh profile** →
    **Share profile**.
 
    The dialog shows a QR code and the profile code.

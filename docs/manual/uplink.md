@@ -15,6 +15,13 @@ The uplink is the first of these interfaces that exists:
 
 ## Connecting an uplink
 
+**Requirements:**
+
+- A router that provides the uplink, for example a router with LTE or
+  satellite service, with an Ethernet port.
+
+**Procedure:**
+
 1. Connect the uplink to an Ethernet port of the node.
 
    A port with the role **Automatic** becomes the uplink when a router
@@ -44,8 +51,8 @@ the uplink.
   withdraws the uplink. After 3 rounds with a reply, the node restores
   it.
 - **Web check.** The node sends an HTTP request to each URL in
-  `gateway.web_check_urls`, and expects the empty "204" response that
-  is used for captive portal detection. The defaults are the
+  `gateway.web_check_urls`, and expects an empty response with status
+  204. The defaults are the
   connectivity check URLs of Google, Cloudflare and Ubuntu. The check runs
   every minute, and when the ping state changes. Any other response, such
   as a redirect or a page, means a captive portal.
@@ -95,7 +102,7 @@ Settings → **Internet** holds these settings:
 |---|---|---|---|
 | **Act as gateway** | `gateway.mode` | On (`auto`) | Shares a working uplink with the mesh. Off: the node uses other gateways only. |
 | **Uplink interface** | `gateway.wan` | Empty | The uplink interface. Empty: the port with the role **Uplink**, or else the interface of the default route. |
-| **Announced downlink (Mbit/s)** | `gateway.down_mbit` | 20 | The capacity of the uplink that the node announces to the mesh. |
-| **Announced uplink (Mbit/s)** | `gateway.up_mbit` | 5 | The capacity of the uplink that the node announces to the mesh. |
+| **Announced downlink (Mbit/s)** | `gateway.down_mbit` | 20 | The download capacity of the uplink that the node announces to the mesh. Gateway selection uses it. |
+| **Announced uplink (Mbit/s)** | `gateway.up_mbit` | 5 | The upload capacity of the uplink that the node announces to the mesh. Gateway selection uses it. |
 | **Probe targets** | `gateway.probe_targets` | `1.1.1.1`, `8.8.8.8`, `9.9.9.9` | The uplink is healthy while any target responds. |
 | **Interval (ms)** | `gateway.probe_interval_ms` | 1000 | The interval between ping rounds. |

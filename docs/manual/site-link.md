@@ -39,10 +39,10 @@ set of WireGuard tunnels between members at different sites.
 4. Select **Review and send to all nodes**, then **Send to all nodes**.
 
    The profile goes to all nodes at this site, as a mesh-wide change.
-5. On a node of this site, open Settings → Mesh profile →
+5. On a node of this site, open Settings → **Mesh profile** →
    **Share profile**, and select **Download file**.
 6. At each other site, install the profile on one node:
-   1. Open Settings → Mesh profile → **Install another profile**.
+   1. Open Settings → **Mesh profile** → **Install another profile**.
    2. Paste the contents of the file in **Profile code**.
    3. Select **Review and install**.
    4. Select **Change this node**.
@@ -114,13 +114,13 @@ web UI adds the new key to the member list, ready to send.
 - A profile passes between nodes whole, in one message of about 8 kB. A
   member list that is too long for that is refused at review, before it
   is sent. The limit is about 40 members with names and endpoints.
-- A reachable member can report a tunnel down that was up in the last
-  day. In that case, the missing nodes are behind the site link, and the
-  node raises an alert. Nodes then do not scan other channels for the
-  missing part of the mesh (see
-  [Nodes that miss a change](mesh-changes.md#nodes-that-miss-a-change)).
-  Nodes that hear no member still scan. Tunnels that were never
-  established do not count.
+- When a reachable member reports a tunnel down that was up in the last
+  day, the node treats the missing nodes as behind the site link, and
+  raises an alert. Nodes that hear such a member do not scan other
+  channels for the missing part of the mesh. See
+  [Nodes that miss a change](mesh-changes.md#nodes-that-miss-a-change).
+  Nodes that hear no member still scan. A tunnel that was never
+  established does not count.
 - Every node shows the state of the link, whether it is a member or not.
   `meshctl site` lists every member with its reported tunnels. The
   **Overview** and **Internet** pages show the same.

@@ -16,7 +16,7 @@ login to the node.
 
 - The account can run `sudo`. `sudo` asks for the password of the
   account.
-- The primary group of the account is `trellis`, so the account can run
+- The primary group of the account is `trellis`. The account runs
   `meshctl` without `sudo`.
 - SSH is always on for the account.
 
@@ -63,8 +63,9 @@ The firewall of the node is the nftables table `inet trellis_fw`. It is
 set in Settings → Access → **Firewall**, or with `firewall.*` in
 [node.yaml](config-files.md#node-configuration).
 
-The interfaces `lo`, `br-mesh` and `anycast0` are trusted and not
-filtered. These are the mesh, the client AP and the client ports. The
+The loopback interface `lo`, the bridge `br-mesh` and the gateway
+interface `anycast0` are trusted and not filtered. The bridge carries the
+mesh, the client AP and the client ports. The
 rules apply to all other interfaces: the uplink, VPNs and container
 links. The **Firewall** panel lists the interfaces as **Trusted** or
 **Filtered**.

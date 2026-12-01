@@ -15,8 +15,8 @@ profile. It runs in the browser of a phone or a computer.
 Settings → Access → **Web UI access** lists the addresses of the node.
 On the node, `meshctl web` lists the same addresses.
 
-Addresses always work. The `.mesh` names require the DNS server of the
-node. If a name does not resolve, turn off Private DNS on the phone and
+The addresses work without the DNS server of the node. The `.mesh`
+names require it. If a name does not resolve, turn off Private DNS on the phone and
 secure DNS in the browser, or use the address.
 
 The certificate of the node is self-signed. On the first connection, the
@@ -24,7 +24,16 @@ browser warns about the certificate. Accept it to continue.
 
 ## Signing in
 
-1. Open the address of the node.
+**Requirements:**
+
+- A client connected to the node or to another node of the mesh. See
+  [Connecting clients](clients.md).
+- The admin password of the node.
+
+**Procedure:**
+
+1. Open the address of the node in the browser. On the first
+   connection, accept the self-signed certificate.
 2. Enter the admin password of the node.
 3. Select **Sign in**.
 
@@ -36,7 +45,7 @@ password, up to one minute.
 
 A session ends after 12 hours without use, and after 14 days in any
 case. A restart of the web UI service also ends all sessions. To end a
-session, select the **Sign out** button in the menu.
+session, select **Sign out** in the menu.
 
 A node installed by `trellis-deploy` without an admin password shows
 **No admin password set** instead of the sign-in page. To set the
@@ -114,7 +123,10 @@ clock that is not synchronized is marked.
 
 ## Themes
 
-The theme button cycles through the dark, light and red night themes.
-Settings → **Appearance** selects the dark and light themes: the Trellis
-themes, or editor themes such as Nord, Gruvbox, Dracula, Catppuccin and
-Solarized.
+The theme button in the menu switches between three themes: the dark
+theme, the light theme and **Night (red)**. **Night (red)** is dim red on
+black, and preserves night vision.
+
+Settings → **Appearance** selects the dark theme and the light theme. The
+defaults are **Dusk** and **Day**. Other themes include Nord, Gruvbox,
+Dracula, Catppuccin and Solarized.

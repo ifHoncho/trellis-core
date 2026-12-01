@@ -15,24 +15,28 @@ network name and passphrase:
   another passphrase is set.
 - The client AP uses WPA2 with a passphrase.
 
-Connect each client to the client AP of its own node. The network
-settings of the client are the same on every node.
+A client connects to one node at a time. The network settings of a
+client are the same on every node.
 
 ## Connecting a client by Wi-Fi
 
 **Requirements:**
 
-- The web UI of the node, or a shell on the node.
+- A client with Wi-Fi.
 
 **Procedure:**
 
-1. Open the **Devices** page of the node.
-
-   The **Client AP** panel shows a QR code, the **Network** and the
-   **Passphrase**. **Show** displays the passphrase.
-
-   On the node, `meshctl ap` shows the same network name, passphrase and
-   QR code.
+1. Get the network name and passphrase of the client AP, or its QR code,
+   from one of these sources:
+   - The **Ready** page of the setup wizard shows the **Network**, the
+     **Passphrase** and a QR code.
+   - The summary of a `trellis-deploy` run lists the network name and
+     passphrase of each new node.
+   - On a client that is already connected, the **Devices** page shows
+     them in the **Client AP** panel, with a QR code. **Show** displays
+     the passphrase.
+   - In a shell on the node, `meshctl ap` shows the network name, the
+     passphrase and the QR code.
 2. On the client, scan the QR code with the camera. Alternatively, select
    the network and enter the passphrase.
 3. Leave the network settings of the client on automatic (DHCP).
@@ -45,9 +49,14 @@ its address, signal, rate and time joined.
 
 ## Connecting a client by Ethernet
 
-A client can connect to an Ethernet port of the node. The port must have
-the role **Automatic** or **Devices**. A port that is not listed in the
-node configuration is automatic.
+**Requirements:**
+
+- A client with an Ethernet port.
+- An Ethernet port of the node with the role **Automatic** or
+  **Devices**. A port that is not listed in the node configuration is
+  automatic. See [Port roles](#port-roles).
+
+**Procedure:**
 
 1. Connect the client to an Ethernet port of the node.
 2. Leave the network settings of the client on automatic (DHCP).
@@ -74,7 +83,7 @@ To change the role of a port:
 2. In the **Role** column, select the role.
 3. Select **Review and save**. If the review opens, select **Apply**.
 
-A change of the role of the port that serves the web UI session can
+When the web UI session runs over the port, a change of its role can
 disconnect the session.
 
 ## Changing the client AP

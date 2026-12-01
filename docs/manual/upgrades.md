@@ -1,12 +1,12 @@
 # Upgrading nodes
 
-A node upgrades to a new release of Trellis in one of three ways:
+A node upgrades to a new release of Trellis in one of three ways.
 
-- `trellis-deploy` upgrades every node in its nodes file, from a
-  computer.
-- A node sends a release through the mesh, and every node upgrades in
-  turn.
-- One node upgrades from its web UI or with `meshctl upgrade`.
+| Situation | Method | Section |
+|---|---|---|
+| A computer with SSH access to the nodes, and the nodes file of the installation | `trellis-deploy` upgrades every node in its nodes file. | [Upgrading with trellis-deploy](#upgrading-with-trellis-deploy) |
+| The web UI of one node, for example in the field | One node sends the release through the mesh, and every node upgrades in turn. | [Upgrading the whole mesh from one node](#upgrading-the-whole-mesh-from-one-node) |
+| One node only | The node upgrades from its web UI or with `meshctl upgrade`. | [Upgrading one node](#upgrading-one-node) |
 
 In each case, the node tests itself after the upgrade, and goes back to
 its previous release if it is not healthy.
@@ -92,8 +92,13 @@ On the sending node, select **Cancel the upgrade**, or run
 
 ## Upgrading one node
 
-The package must be the `trellis` package for the architecture of the
-node.
+**Requirements:**
+
+- The `trellis` package for the architecture of the node, from a
+  [release](https://github.com/ifHoncho/trellis-core/releases).
+- The web UI of the node, or a shell on it.
+
+**Procedure:**
 
 1. Open Settings → **System**.
 2. In the **Software** panel, select **Choose a release file**, and

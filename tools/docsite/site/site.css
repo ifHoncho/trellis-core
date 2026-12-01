@@ -135,6 +135,14 @@ th { font-weight: 700; color: var(--ink-2); border-bottom: 1px solid var(--line-
 td code { white-space: nowrap; }
 
 /* Contents */
+.tasks td:first-child { width: 60%; }
+.tasks td a { font-weight: 700; }
+
+/* A chapter's sections */
+.sections { margin: 1.4em 0 0.5em; padding: 12px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; }
+.sections p { margin: 0 0 6px; font: 600 13px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.sections ul { margin: 0; padding-left: 1.1em; columns: 2 16rem; column-gap: 2rem; }
+.sections li { margin: 0; padding: 0.15em 0; break-inside: avoid; }
 .contents dt { font-weight: 700; margin-top: 0.8em; }
 .contents dd { margin: 0.1em 0 0; color: var(--ink-2); }
 .contents .planned { color: var(--ink-3); }

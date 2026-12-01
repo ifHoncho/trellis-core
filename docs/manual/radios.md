@@ -18,7 +18,8 @@ different radios mesh over the links that they share.
   a network manager creates. A monitor interface on the channel of the
   link is kept.
 
-The links of the mesh are set in the mesh profile. See
+The links of the mesh are set in the mesh profile. To add, change or
+remove a link, change the mesh profile on all nodes. See
 [Changing the whole mesh](mesh-changes.md).
 
 ## Assigning radios
@@ -125,13 +126,13 @@ A Wio-WM6108 HaLow module needs two files in `/lib/firmware/morse`:
 - the board configuration file (BCF) of the module,
   `bcf_fgh100mhaamd.bin`.
 
-Images include the firmware. The BCF reaches a node from one of these
-sources, with no step by hand:
+Images include the firmware. A node obtains the BCF from one of these
+sources. No manual step is required.
 
 - the card, written by `trellis-deploy --card`. This is the default for
-  the card of a HaLow board.
+  the card of a HaLow board;
 - another node of the mesh that holds both files. Nodes serve the files
-  on the mesh only, on port 7373.
+  on the mesh only, on port 7373;
 - the Morse Micro repository, over the uplink of the node.
 
 Each file must match the SHA-256 checksum pinned in

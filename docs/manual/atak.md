@@ -126,8 +126,8 @@ reports restore the plain callsign within a minute or two.
 
 ### A node without a receiver
 
-A node without a receiver takes its position from a client that runs
-ATAK on its own client AP or Ethernet ports. The node is then still on
+A node without a receiver takes its position from an ATAK client that is
+connected to the client AP or an Ethernet port of the node. The node is then still on
 the map, and its remarks say so. The node uses these positions only:
 
 - the position report of the client itself, in XML or TAK protocol. A
@@ -143,7 +143,7 @@ The node does not use these sources:
   reports on;
 - clients on other nodes.
 
-Settings → System shows the reason when a client is not used. Other nodes
+Settings → **System** shows the reason when a client is not used. Other nodes
 see such a position marked as the position of a client. The receiver of
 the node itself always has priority.
 
@@ -153,23 +153,22 @@ No setting is needed on the phones. Positions stay inside the mesh, and
 are never routed to an uplink.
 
 - To stop all nodes from appearing on the map (emission control), turn
-  off **Node positions to ATAK** in Settings → Mesh profile, and send the
+  off **Node positions to ATAK** in Settings → **Mesh profile**, and send the
   change to every node. The last known positions are cleared.
 - To stop one node, turn off **Report node position to ATAK** in
-  Settings → Node on that node.
+  Settings → **Node** on that node.
 
 Neither setting affects the reports of the phones, which are set in ATAK.
 
 ## The node as the phone's GPS
 
 A node with a GNSS fix sends the fix once a second as NMEA (GGA and RMC).
-It sends the fix to UDP port 4349 of each client that runs ATAK on its
-own client AP or Ethernet ports. Port 4349 is the external GPS input of
+It sends the fix to UDP port 4349 of each ATAK client that is connected
+to the client AP or an Ethernet port of the node. Port 4349 is the external GPS input of
 ATAK.
 
 A client counts as running ATAK when it sent its own position report in
-the last two minutes. Other clients receive nothing, so that their radios
-can sleep. A TAK gateway that passes on the reports of other units
+the last two minutes. Other clients receive nothing. A TAK gateway that passes on the reports of other units
 receives nothing either.
 
 A receiver with a good antenna on the node replaces the weaker receiver
@@ -179,5 +178,5 @@ of the phone. This helps inside a vehicle, or with the phone in a pocket.
 2. Leave its port at the default, 4349.
 
 Clients on other nodes receive nothing. The node stops sending when node
-positions are off, or when the node has no current fix. Settings → System
+positions are off, or when the node has no current fix. Settings → **System**
 shows how many clients receive the fix, or why none do.

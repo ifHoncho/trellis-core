@@ -5,7 +5,8 @@
 //
 // The site goes to dist/docs. -check builds nothing and only reports
 // faults: a chapter whose title differs from chapters.json, a second
-// title in a chapter, a link to a missing file or section.
+// title in a chapter, a link to a missing file or section, a common
+// task whose chapter is missing.
 package main
 
 import (
@@ -39,7 +40,22 @@ type manifest struct {
 	Title  string  `json:"title"`
 	Repo   string  `json:"repo"`
 	Branch string  `json:"branch"`
+	Tasks  []*task `json:"tasks"`
 	Groups []group `json:"groups"`
+}
+
+// A task is a row of the contents page's "Common tasks": what the reader
+// wants to do, and the chapter that describes it.
+type task struct {
+	Task    string `json:"task"`
+	ID      string `json:"chapter"`
+	Chapter *chapter
+}
+
+// A section is a "## " heading of a chapter, for its list of sections.
+type section struct {
+	ID    string
+	Title string // Markdown: `code` only
 }
 
 type group struct {
@@ -52,12 +68,14 @@ type chapter struct {
 	Title       string `json:"title"`
 	Description string `json:"description"`
 
-	Number  int
-	Written bool
-	Body    template.HTML
-	ids     *ids
-	doc     ast.Node // the chapter without its title
-	source  []byte
+	Number   int
+	Written  bool
+	Intro    template.HTML // the text before the first section
+	Body     template.HTML // the sections
+	Sections []section
+	ids      *ids
+	doc      ast.Node // the chapter without its title
+	source   []byte
 }
 
 func main() {
@@ -142,6 +160,12 @@ func run(root string, check bool) error {
 			})
 		}
 	}
+	for _, t := range m.Tasks {
+		t.Chapter = byID[t.ID]
+		if t.Chapter == nil || !t.Chapter.Written {
+			fault("chapters.json: task %q: no written chapter %q", t.Task, t.ID)
+		}
+	}
 	if len(faults) > 0 {
 		return errors.New(strings.Join(faults, "\n  "))
 	}
@@ -155,7 +179,11 @@ func run(root string, check bool) error {
 		if err := md.Renderer().Render(&b, c.source, c.doc); err != nil {
 			return err
 		}
-		c.Body = template.HTML(b.String())
+		intro, rest, ok := strings.Cut(b.String(), "<h2")
+		if ok {
+			rest = "<h2" + rest
+		}
+		c.Intro, c.Body = template.HTML(intro), template.HTML(rest)
 	}
 	return write(root, src, &m, written)
 }
@@ -177,7 +205,16 @@ func parseChapter(md goldmark.Markdown, c *chapter) error {
 			if isHeading(h, 1) {
 				err = errors.New("one \"# \" title only")
 			}
-			h.SetAttributeString("id", []byte(c.ids.add(slug(headingText(h, c.source)))))
+			id := c.ids.add(slug(headingText(h, c.source)))
+			h.SetAttributeString("id", []byte(id))
+			if isHeading(h, 2) {
+				var t strings.Builder
+				for i := 0; i < h.Lines().Len(); i++ {
+					seg := h.Lines().At(i)
+					t.Write(seg.Value(c.source))
+				}
+				c.Sections = append(c.Sections, section{ID: id, Title: strings.TrimSpace(t.String())})
+			}
 		}
 		return ast.WalkContinue, nil
 	})
